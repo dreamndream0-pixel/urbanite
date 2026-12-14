@@ -1,4 +1,4 @@
-import { getNewebpayConfig, aesDecrypt, verifyTradeSha } from '@/lib/newebpay';
+import { getNewebpayConfig, decryptTradeInfo, verifyTradeSha } from '@/lib/newebpay';
 import { settleNewebpayPayment } from '@/lib/newebpay-settle';
 
 // POST /api/payment/newebpay/return — 藍新 ReturnURL 付款後瀏覽器帶結果導回
@@ -15,7 +15,7 @@ export async function POST(request: Request) {
       if (!tradeSha || !verifyTradeSha(tradeInfo, tradeSha, cfg.hashKey, cfg.hashIv)) {
         throw new Error('SHA ERROR');
       }
-      const payload = JSON.parse(aesDecrypt(tradeInfo, cfg.hashKey, cfg.hashIv));
+      const payload = decryptTradeInfo(tradeInfo, cfg.hashKey, cfg.hashIv);
       orderNo = String(payload?.Result?.MerchantOrderNo ?? '');
       const settled = await settleNewebpayPayment(payload);
       status = settled.ok ? 'paid' : payload?.Status === 'SUCCESS' ? 'pending' : 'fail';

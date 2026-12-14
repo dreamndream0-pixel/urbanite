@@ -28,10 +28,31 @@ export function aesEncrypt(plain: string, key: string, iv: string): string {
 }
 
 // AES-256-CBC 解密(十六進位 → 明文)。用於解 NotifyURL 回傳的 TradeInfo。
+// 藍新回傳的補位不一定是標準 PKCS7(官方範例也是關掉自動補位再自己去掉),所以這裡自己處理:
+// 先照 PKCS7 去掉;不像 PKCS7 時,去掉尾端的 \0 與空白。
 export function aesDecrypt(hex: string, key: string, iv: string): string {
   const decipher = crypto.createDecipheriv('aes-256-cbc', Buffer.from(key), Buffer.from(iv));
-  decipher.setAutoPadding(true);
-  return decipher.update(hex, 'hex', 'utf8') + decipher.final('utf8');
+  decipher.setAutoPadding(false);
+  let out = Buffer.concat([decipher.update(String(hex).trim(), 'hex'), decipher.final()]);
+  const pad = out.length ? out[out.length - 1] : 0;
+  if (pad >= 1 && pad <= 32 && pad <= out.length && out.subarray(out.length - pad).every((b) => b === pad)) out = out.subarray(0, out.length - pad);
+  let end = out.length;
+  while (end > 0 && (out[end - 1] === 0 || out[end - 1] === 0x20 || out[end - 1] === 0x0a || out[end - 1] === 0x0d)) end--;
+  return out.subarray(0, end).toString('utf8');
+}
+
+// 解密並解析 TradeInfo。字串值裡若有換行、Tab 等控制字元(例如銀行回覆訊息),JSON.parse 會失敗,
+// 所以先換成空白;不是 JSON 時(RespondType=String)改用 key=value&... 解析。
+export function decryptTradeInfo(hex: string, key: string, iv: string): { Status?: string; Message?: string; Result?: Record<string, unknown> } {
+  const text = aesDecrypt(hex, key, iv);
+  const start = text.indexOf('{'), stop = text.lastIndexOf('}');
+  if (start >= 0 && stop > start) {
+    return JSON.parse(text.slice(start, stop + 1).replace(/[\u0000-\u001f]/g, ' '));
+  }
+  const params = Object.fromEntries(new URLSearchParams(text));
+  if (!params.Status) throw new Error('TRADE_INFO_FORMAT');
+  const { Status, Message, ...rest } = params;
+  return { Status, Message, Result: rest };
 }
 
 // TradeSha = SHA256("HashKey=<key>&<TradeInfo>&HashIV=<iv>") 轉大寫

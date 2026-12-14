@@ -1,4 +1,4 @@
-import { getNewebpayConfig, aesDecrypt, verifyTradeSha } from '@/lib/newebpay';
+import { getNewebpayConfig, decryptTradeInfo, verifyTradeSha } from '@/lib/newebpay';
 import { settleNewebpayPayment } from '@/lib/newebpay-settle';
 import { kickOrderNotifications } from '@/lib/order-notification-kick';
 
@@ -20,9 +20,9 @@ export async function POST(request: Request) {
 
   let payload: { Status?: string; Message?: string; Result?: Record<string, unknown> };
   try {
-    payload = JSON.parse(aesDecrypt(tradeInfo, cfg.hashKey, cfg.hashIv));
-  } catch {
-    console.error('[NewebPay notify] 解密失敗');
+    payload = decryptTradeInfo(tradeInfo, cfg.hashKey, cfg.hashIv);
+  } catch (error) {
+    console.error('[NewebPay notify] 解密失敗', error instanceof Error ? `${error.name}: ${error.message.slice(0, 80)}` : '', tradeInfo.length);
     return new Response('DECRYPT ERROR', { status: 400 });
   }
 

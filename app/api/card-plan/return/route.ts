@@ -1,4 +1,4 @@
-import { aesDecrypt, getNewebpayConfig, verifyTradeSha } from '@/lib/newebpay';
+import { decryptTradeInfo, getNewebpayConfig, verifyTradeSha } from '@/lib/newebpay';
 import { settleCardPayment } from '@/lib/card-payment';
 
 // POST /api/card-plan/return — 藍新付款後瀏覽器導回;背景通知延遲時這裡也會補做入帳
@@ -10,7 +10,7 @@ export async function POST(request: Request) {
     const tradeInfo = String(form.get('TradeInfo') ?? '');
     const tradeSha = String(form.get('TradeSha') ?? '');
     if (tradeInfo && verifyTradeSha(tradeInfo, tradeSha, cfg.hashKey, cfg.hashIv)) {
-      const payload = JSON.parse(aesDecrypt(tradeInfo, cfg.hashKey, cfg.hashIv));
+      const payload = decryptTradeInfo(tradeInfo, cfg.hashKey, cfg.hashIv);
       const settled = await settleCardPayment(payload);
       result = settled.ok ? 'success' : payload?.Status === 'SUCCESS' ? 'pending' : 'fail';
     }
