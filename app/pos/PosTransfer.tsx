@@ -143,10 +143,10 @@ export function TransferPanel({ here, products, onDone, onClose }: { here: { id:
                         <div key={k} className="flex items-center justify-between gap-2">
                           <span className="min-w-0 truncate text-sm!">{k || '數量'} <span className="text-xs! text-[#8a7f72]">(有 {have(p.id, k)})</span></span>
                           <span className="flex shrink-0 items-center gap-1">
-                            <button type="button" disabled={!qtyOf(p.id, k)} onClick={() => setQty(p, k, qtyOf(p.id, k) - 1)} className="h-9 w-9 rounded-lg border border-[#d7c9bd] text-lg! disabled:opacity-30">−</button>
+                            <button type="button" disabled={!qtyOf(p.id, k)} onClick={() => setQty(p, k, qtyOf(p.id, k) - 1)} className="tap-44 relative h-9 w-9 rounded-lg border border-[#d7c9bd] text-lg! disabled:opacity-30">−</button>
                             <input className="h-9 w-12 rounded-lg border border-[#e5ded4] text-center text-base! tabular-nums! outline-none" inputMode="numeric" value={qtyOf(p.id, k) || ''} placeholder="0"
                               onChange={(e) => setQty(p, k, Math.floor(Number(e.target.value.replace(/[^\d]/g, '')) || 0))} />
-                            <button type="button" disabled={qtyOf(p.id, k) >= have(p.id, k)} onClick={() => setQty(p, k, qtyOf(p.id, k) + 1)} className="h-9 w-9 rounded-lg border border-[#d7c9bd] text-lg! disabled:opacity-30">+</button>
+                            <button type="button" disabled={qtyOf(p.id, k) >= have(p.id, k)} onClick={() => setQty(p, k, qtyOf(p.id, k) + 1)} className="tap-44 relative h-9 w-9 rounded-lg border border-[#d7c9bd] text-lg! disabled:opacity-30">+</button>
                           </span>
                         </div>
                       ))}

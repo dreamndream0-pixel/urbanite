@@ -166,7 +166,7 @@ function Carousel({ items, autoplay, colors, render }: { items: BlockItem[]; aut
             type="button"
             aria-label={`第 ${i + 1} 張`}
             onClick={() => go(i)}
-            className="h-1.5 rounded-full transition-all"
+            className="relative h-1.5 rounded-full transition-all after:absolute after:-inset-x-[3px] after:-inset-y-[19px] after:content-['']"
             style={{ width: i === realIndex ? 16 : 6, background: tint(colors.textColor, i === realIndex ? 60 : 20) }}
           />
         ))}

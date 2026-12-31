@@ -435,7 +435,7 @@ export default function ProductDetailClient({ product: initialProduct, homeHref 
                       <button
                         key={color}
                         onClick={() => setSelectedColor(color)}
-                        className={`min-w-10 bg-transparent px-3 py-[7px] text-xs! font-semibold ${
+                        className={`relative min-w-11 bg-transparent px-3 py-[7px] text-xs! font-semibold before:absolute before:inset-x-0 before:-inset-y-[7px] before:content-[''] ${
                           selectedColor === color
                             ? 'border border-[var(--c-sale)] text-[var(--c-sale)]'
                             : 'border-[0.5px] border-[var(--c-border-strong)] text-[var(--c-text)]'
@@ -475,7 +475,7 @@ export default function ProductDetailClient({ product: initialProduct, homeHref 
           <section className="mt-4">
             <p className="mb-1.5 text-xs text-[var(--c-muted)]">數量</p>
             <div className="grid h-8 grid-cols-[32px_1fr_32px] border border-[var(--c-border)] text-sm">
-              <button aria-label="減少數量" disabled={quantity <= 1} onClick={() => setQuantity(Math.max(1, quantity - 1))} className="text-lg! font-bold disabled:opacity-30">
+              <button aria-label="減少數量" disabled={quantity <= 1} onClick={() => setQuantity(Math.max(1, quantity - 1))} className="tap-44 relative text-lg! font-bold disabled:opacity-30">
                 -
               </button>
               <div data-product-quantity className="flex items-center justify-center border-x border-[var(--c-border)]">{quantity}</div>
@@ -483,7 +483,7 @@ export default function ProductDetailClient({ product: initialProduct, homeHref 
                 aria-label="增加數量"
                 onClick={() => setQuantity(Math.min(quantity + 1, Math.max(1, maxQty)))}
                 disabled={quantity >= maxQty}
-                className="text-lg! font-bold disabled:cursor-not-allowed disabled:opacity-30"
+                className="tap-44 relative text-lg! font-bold disabled:cursor-not-allowed disabled:opacity-30"
               >
                 +
               </button>
@@ -495,14 +495,14 @@ export default function ProductDetailClient({ product: initialProduct, homeHref 
             <button
               onClick={() => addToCart('cart')}
               disabled={soldOut || !allSpecsChosen || maxQty <= 0}
-              className="bg-[var(--c-cart-button)] px-3 py-2 text-sm! font-semibold text-white disabled:opacity-50"
+              className="tap-44 relative bg-[var(--c-cart-button)] px-3 py-2 text-sm! font-semibold text-white disabled:opacity-50"
             >
               {soldOut ? 'SOLD OUT' : '加入購物車'}
             </button>
             <button
               onClick={() => addToCart('buy')}
               disabled={soldOut || !allSpecsChosen || maxQty <= 0}
-              className="bg-[var(--c-buy-button)] px-3 py-2 text-sm! font-semibold text-white disabled:opacity-50"
+              className="tap-44 relative bg-[var(--c-buy-button)] px-3 py-2 text-sm! font-semibold text-white disabled:opacity-50"
             >
               立即購買
             </button>
@@ -512,7 +512,7 @@ export default function ProductDetailClient({ product: initialProduct, homeHref 
             onClick={toggleFavorite}
             disabled={favoritePending}
             aria-pressed={favorite}
-            className={`mx-auto mt-4 flex items-center justify-center gap-1.5 text-xs! font-semibold transition ${
+            className={`tap-44 relative mx-auto mt-4 flex items-center justify-center gap-1.5 text-xs! font-semibold transition ${
               favorite ? 'text-[var(--c-sale)]' : 'text-[#5d5652]'
             }`}
           >

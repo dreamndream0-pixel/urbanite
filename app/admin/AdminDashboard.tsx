@@ -564,6 +564,8 @@ export default function AdminDashboard({
   const [editingCouponId, setEditingCouponId] = useState<string | null>(null);
   const [promoTab, setPromoTab] = useState<'coupons' | 'activities'>('coupons');
   const [couponMenuId, setCouponMenuId] = useState<string | null>(null);
+  // 選單靠近畫面底部時改往上開,不被切掉
+  const [couponMenuUp, setCouponMenuUp] = useState(false);
   const [couponModalOpen, setCouponModalOpen] = useState(false);
   const [discountQuery, setDiscountQuery] = useState('');
   const [discountStatus, setDiscountStatus] = useState('全部');
@@ -2855,13 +2857,13 @@ export default function AdminDashboard({
                           <div className="flex items-start justify-between gap-3">
                             <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${statusTone}`}>{statusLabel}</span>
                             <div className="relative">
-                              <button onClick={() => setCouponMenuId(couponMenuId === d.id ? null : d.id)} aria-label="更多操作" className="rounded-full p-1 text-[#8a7f72] hover:bg-[#f3ede4]">
+                              <button onClick={(e) => { setCouponMenuUp(window.innerHeight - e.currentTarget.getBoundingClientRect().bottom < 110); setCouponMenuId(couponMenuId === d.id ? null : d.id); }} aria-label="更多操作" className="tap-44 relative rounded-full p-1 text-[#8a7f72] hover:bg-[#f3ede4]">
                                 <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="19" cy="12" r="1.6" /></svg>
                               </button>
                               {couponMenuId === d.id ? (
                                 <>
                                   <button aria-hidden tabIndex={-1} onClick={() => setCouponMenuId(null)} className="fixed inset-0 z-[64] cursor-default" />
-                                  <div className="absolute right-0 top-full z-[65] mt-1 w-28 overflow-hidden rounded-lg border border-[#e5ded4] bg-white shadow-lg">
+                                  <div className={`absolute right-0 z-[65] w-28 overflow-hidden rounded-lg border border-[#e5ded4] bg-white shadow-lg ${couponMenuUp ? 'bottom-full mb-1' : 'top-full mt-1'}`}>
                                     <button onClick={() => { setCouponMenuId(null); copyDiscount(d); }} className="block w-full px-3.5 py-2 text-left text-sm hover:bg-[#f6f2ec]">複製</button>
                                     <button onClick={() => { setCouponMenuId(null); deleteDiscount(d.id); }} className="block w-full px-3.5 py-2 text-left text-sm text-[#c0392b] hover:bg-[#fbf3f0]">刪除</button>
                                   </div>
@@ -3148,9 +3150,9 @@ export default function AdminDashboard({
                                       顯示
                                     </label>
                                     <span className="flex">
-                                      <button type="button" aria-label="往前" disabled={index === 0} onClick={() => moveBanner(group, index, -1)} className="h-7 w-6 rounded text-sm hover:bg-[#f6f2ec] disabled:opacity-25">‹</button>
-                                      <button type="button" aria-label="往後" disabled={index === list.length - 1} onClick={() => moveBanner(group, index, 1)} className="h-7 w-6 rounded text-sm hover:bg-[#f6f2ec] disabled:opacity-25">›</button>
-                                      <button type="button" aria-label="刪除" onClick={() => deleteBanner(banner.id)} className="h-7 w-6 rounded text-sm text-[#c0392b] hover:bg-[#fdecea]">✕</button>
+                                      <button type="button" aria-label="往前" disabled={index === 0} onClick={() => moveBanner(group, index, -1)} className="relative h-8 w-8 rounded text-sm after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[''] hover:bg-[#f6f2ec] disabled:opacity-25">‹</button>
+                                      <button type="button" aria-label="往後" disabled={index === list.length - 1} onClick={() => moveBanner(group, index, 1)} className="relative h-8 w-8 rounded text-sm after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[''] hover:bg-[#f6f2ec] disabled:opacity-25">›</button>
+                                      <button type="button" aria-label="刪除" onClick={() => deleteBanner(banner.id)} className="relative h-8 w-8 rounded text-sm after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[''] text-[#c0392b] hover:bg-[#fdecea]">✕</button>
                                     </span>
                                   </div>
                                 </div>
@@ -7374,7 +7376,7 @@ function ProductModal({
                         type="button"
                         onClick={() => removeImage(index)}
                         aria-label="移除圖片"
-                        className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-black/55 text-xs font-bold text-white hover:bg-[#c0392b]"
+                        className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-black/55 text-xs font-bold text-white after:absolute after:-inset-2 after:content-[''] hover:bg-[#c0392b]"
                       >
                         ×
                       </button>

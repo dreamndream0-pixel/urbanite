@@ -1437,11 +1437,11 @@ function ImageBlockEditor({
           {items.map((item, i) => (
             <div key={`${item.image}-${i}`} className="relative aspect-square overflow-hidden rounded-xl border border-[#efe8dd] bg-[#f6f2ec]">
               <img src={item.image} alt="" className="h-full w-full object-cover" />
-              <button type="button" onClick={() => setItems(items.filter((_, j) => j !== i))} aria-label="移除圖片" className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-black/55 text-white">
+              <button type="button" onClick={() => setItems(items.filter((_, j) => j !== i))} aria-label="移除圖片" className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-black/55 text-white after:absolute after:-inset-1.5 after:content-['']">
                 <Icon size={12}><path d="M6 6l12 12M18 6L6 18" /></Icon>
               </button>
               {i > 0 ? (
-                <button type="button" onClick={() => moveItem(i, -1)} aria-label="往前移" className="absolute bottom-1 left-1 flex h-6 w-6 items-center justify-center rounded-full bg-black/55 text-white">
+                <button type="button" onClick={() => moveItem(i, -1)} aria-label="往前移" className="absolute bottom-1 left-1 flex h-6 w-6 items-center justify-center rounded-full bg-black/55 text-white after:absolute after:-inset-1.5 after:content-['']">
                   <Icon size={12}><path d="M14.5 6l-6 6 6 6" /></Icon>
                 </button>
               ) : items.length > 1 ? (

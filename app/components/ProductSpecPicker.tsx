@@ -24,7 +24,7 @@ export default function ProductSpecPicker({ product, selected, onChange }: {
                 <button key={option} type="button" title={option} aria-label={option} aria-pressed={chosen}
                   disabled={!chosen && unavailable}
                   onClick={() => onChange(selectSpecOption(product, selected, index, option), option)}
-                  className={`relative bg-transparent ${image ? 'h-11 w-11 overflow-hidden p-0' : 'min-w-10 px-3 py-[7px] text-xs! font-semibold'} ${unavailable
+                  className={`relative bg-transparent ${image ? 'h-11 w-11 overflow-hidden p-0' : "min-w-11 px-3 py-[7px] text-xs! font-semibold before:absolute before:inset-x-0 before:-inset-y-[7px] before:content-['']"} ${unavailable
                     ? 'spec-sold-out cursor-not-allowed border-[0.5px] border-[var(--c-border)] text-[var(--c-text)] opacity-40'
                     : chosen ? 'border border-[var(--c-sale)] text-[var(--c-sale)]'
                       : 'border-[0.5px] border-[var(--c-border-strong)] text-[var(--c-text)]'}`}>

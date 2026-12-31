@@ -45,16 +45,16 @@ export default function StoreHeader({
       <nav className="mx-auto grid max-w-6xl grid-cols-[1fr_auto_1fr] items-center px-4 py-4 sm:px-6 sm:py-5">
         {/* 左:漢堡選單 + 搜尋 */}
         <div className="flex items-center gap-1 sm:gap-2">
-          <button onClick={onMenu} aria-label="開啟選單" className="rounded-md p-1 text-[var(--c-text)] hover:bg-[var(--c-soft)]">
+          <button onClick={onMenu} aria-label="開啟選單" className="tap-44 relative rounded-md p-1 text-[var(--c-text)] hover:bg-[var(--c-soft)]">
             <IconMenu />
           </button>
-          <button onClick={onSearchToggle} aria-label="搜尋" className="rounded-md p-2 hover:bg-[var(--c-soft)]">
+          <button onClick={onSearchToggle} aria-label="搜尋" className="tap-44 relative rounded-md p-2 hover:bg-[var(--c-soft)]">
             <IconSearch />
           </button>
         </div>
 
         {/* 中:Logo(載入完成前先留白,避免先閃文字再換成 Logo 圖)*/}
-        <Link href={homeHref} onClick={onHome} scroll={!onHome} className="justify-self-center px-2 text-center">
+        <Link href={homeHref} onClick={onHome} scroll={!onHome} className="tap-44 relative justify-self-center px-2 text-center">
           {logoUrl ? (
             <img src={logoUrl} alt={brandName || STORE_NAME} className="site-logo mx-auto h-8 w-auto object-contain sm:h-10" />
           ) : brandName ? (
@@ -121,7 +121,7 @@ export function HeaderIcons({
       <button
         onClick={onFavorites}
         aria-label="收藏清單"
-        className={`relative rounded-md p-2 hover:bg-[var(--c-soft)] ${heartOn ? 'text-[var(--c-sale)]' : ''}`}
+        className={`tap-44 relative rounded-md p-2 hover:bg-[var(--c-soft)] ${heartOn ? 'text-[var(--c-sale)]' : ''}`}
       >
         <IconHeart filled={heartOn} />
         {favoriteCount > 0 && (
@@ -130,7 +130,7 @@ export function HeaderIcons({
           </span>
         )}
       </button>
-      <button ref={cartIconRef} onClick={onCart} aria-label="購物車" className="relative rounded-md p-2 hover:bg-[var(--c-soft)]">
+      <button ref={cartIconRef} onClick={onCart} aria-label="購物車" className="tap-44 relative rounded-md p-2 hover:bg-[var(--c-soft)]">
         <IconBag />
         {cartCount > 0 && (
           <span className="absolute -right-0.5 -top-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--c-sale)] px-1 text-[10px] font-semibold text-white">

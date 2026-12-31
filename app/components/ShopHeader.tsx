@@ -102,7 +102,7 @@ export default function ShopHeader({
         </div>
 
         {logoLinked ? (
-          <Link href={backHref} className="justify-self-center px-2 text-center">
+          <Link href={backHref} className="tap-44 relative justify-self-center px-2 text-center">
             {logo}
           </Link>
         ) : (

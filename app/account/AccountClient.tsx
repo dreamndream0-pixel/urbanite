@@ -1614,7 +1614,7 @@ function OrderModal({
           >
             <div className="flex shrink-0 items-center justify-between border-b border-[var(--c-border)] px-5 py-4">
               <h3 className="text-base font-semibold">訂單狀態更新紀錄</h3>
-              <button onClick={() => setHistoryOpen(false)} aria-label="關閉" className="rounded-md p-1 hover:bg-[var(--c-soft)]">
+              <button onClick={() => setHistoryOpen(false)} aria-label="關閉" className="tap-44 relative rounded-md p-1 hover:bg-[var(--c-soft)]">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
               </button>
             </div>

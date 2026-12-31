@@ -21,7 +21,7 @@ export function Modal({ title, onClose, children, footer, wide }: { title: strin
         className={`flex max-h-[92dvh] w-full flex-col rounded-t-2xl bg-white shadow-2xl sm:rounded-2xl ${wide ? 'sm:max-w-2xl' : 'sm:max-w-md'}`}>
         <div className="flex shrink-0 items-center justify-between border-b border-[#eee6da] px-4 py-3">
           <h2 className="text-base! font-semibold!">{title}</h2>
-          <button type="button" onClick={onClose} aria-label="關閉" className="grid h-9 w-9 place-items-center rounded-full text-xl! text-[#8a7f72] active:bg-[#f3ede4]">×</button>
+          <button type="button" onClick={onClose} aria-label="關閉" className="tap-44 relative grid h-9 w-9 place-items-center rounded-full text-xl! text-[#8a7f72] active:bg-[#f3ede4]">×</button>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4">{children}</div>
         {footer ? <div className="shrink-0 border-t border-[#eee6da] px-4 py-3 pb-[max(12px,env(safe-area-inset-bottom))]">{footer}</div> : null}
@@ -352,9 +352,9 @@ function RefundModal({ order, methods, onDone, onClose }: { order: Order; method
               <p className="text-xs! text-[#8a7f72]">{it.variant} · {posMoney(it.price)} · 可退 {left(i)}</p>
             </div>
             <div className="flex shrink-0 items-center gap-1">
-              <button type="button" disabled={qty[i] <= 0} onClick={() => setQty((q) => q.map((v, j) => (j === i ? v - 1 : v)))} className="h-9 w-9 rounded-lg border border-[#d7c9bd] text-lg! disabled:opacity-30">−</button>
+              <button type="button" disabled={qty[i] <= 0} onClick={() => setQty((q) => q.map((v, j) => (j === i ? v - 1 : v)))} className="tap-44 relative h-9 w-9 rounded-lg border border-[#d7c9bd] text-lg! disabled:opacity-30">−</button>
               <span className="w-7 text-center tabular-nums!">{qty[i]}</span>
-              <button type="button" disabled={qty[i] >= left(i)} onClick={() => setQty((q) => q.map((v, j) => (j === i ? v + 1 : v)))} className="h-9 w-9 rounded-lg border border-[#d7c9bd] text-lg! disabled:opacity-30">+</button>
+              <button type="button" disabled={qty[i] >= left(i)} onClick={() => setQty((q) => q.map((v, j) => (j === i ? v + 1 : v)))} className="tap-44 relative h-9 w-9 rounded-lg border border-[#d7c9bd] text-lg! disabled:opacity-30">+</button>
             </div>
           </div>
         ))}

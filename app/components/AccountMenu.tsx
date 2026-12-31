@@ -114,7 +114,7 @@ export default function AccountMenu({ nextPath = '/account' }: { nextPath?: stri
         ref={btnRef}
         onClick={toggleOpen}
         aria-label="我的帳號"
-        className="rounded-md p-2 hover:bg-[var(--c-soft)]"
+        className="tap-44 relative rounded-md p-2 hover:bg-[var(--c-soft)]"
       >
         <IconUser />
       </button>

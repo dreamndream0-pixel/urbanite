@@ -30,6 +30,27 @@
   --fold-shadow: rgba(32, 24, 21, .14);
 }
 
+/* 點擊區至少 44px:外觀不變,用透明的 ::after 把可點範圍擴到 44×44(元素本身要有定位,例如加 relative) */
+@utility tap-44 {
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* 陰影分層:由近到遠多層疊加(暖色調),邊緣柔和、不會一圈死黑 */
+@theme {
+  --shadow-md: 0 1px 1px rgb(31 27 25 / 0.04), 0 2px 4px rgb(31 27 25 / 0.05), 0 6px 12px rgb(31 27 25 / 0.06);
+  --shadow-lg: 0 1px 1px rgb(31 27 25 / 0.03), 0 2px 4px rgb(31 27 25 / 0.04), 0 6px 10px rgb(31 27 25 / 0.05), 0 14px 24px rgb(31 27 25 / 0.06), 0 24px 40px rgb(31 27 25 / 0.05);
+  --shadow-xl: 0 1px 1px rgb(31 27 25 / 0.03), 0 3px 6px rgb(31 27 25 / 0.04), 0 8px 14px rgb(31 27 25 / 0.05), 0 18px 30px rgb(31 27 25 / 0.06), 0 32px 52px rgb(31 27 25 / 0.06);
+  --shadow-2xl: 0 1px 1px rgb(31 27 25 / 0.03), 0 3px 6px rgb(31 27 25 / 0.04), 0 8px 14px rgb(31 27 25 / 0.05), 0 16px 28px rgb(31 27 25 / 0.06), 0 30px 48px rgb(31 27 25 / 0.07), 0 48px 80px rgb(31 27 25 / 0.08);
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -169,8 +190,13 @@ img {
   }
 }
 .product-card {
+  /* 內外圓角共用圓心:內層圓角 = 外層圓角 − 內距 */
+  --card-r: 8px;
+  --card-pad: 12px;
+  border-radius: var(--card-r);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
+.product-card > div:first-child { border-radius: max(2px, calc(var(--card-r) - var(--card-pad))); }
 /* 只有鍵盤操作時才有焦點效果;手指點擊不觸發(避免 iPhone 點第一下被效果吃掉) */
 .product-card:has(:focus-visible) {
   transform: scale(1.03);
@@ -530,20 +556,19 @@ img {
 
 /* ===== 網站版面配置(後台 系統設定 → 一般設定),由 <html data-*> 切換 ===== */
 /* 商品卡樣式 */
-html[data-card='plain'] .product-card { background: transparent; padding: 0; box-shadow: none; }
+html[data-card='plain'] .product-card { --card-pad: 0px; background: transparent; padding: 0; box-shadow: none; }
 @media (hover: hover){
 html[data-card='plain'] .product-card:hover { box-shadow: none; }
 }
 html[data-card='bordered'] .product-card { background: var(--c-card); border: 1px solid var(--c-border); box-shadow: none; }
-html[data-card='elevated'] .product-card { background: var(--c-card); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08); }
+html[data-card='elevated'] .product-card { background: var(--c-card); box-shadow: var(--shadow-lg); }
 @media (hover: hover){
-html[data-card='elevated'] .product-card:hover { box-shadow: 0 16px 36px rgba(0, 0, 0, 0.12); }
+html[data-card='elevated'] .product-card:hover { box-shadow: var(--shadow-xl); }
 }
 /* 圓角 */
 html[data-radius='square'] .product-card,
 html[data-radius='square'] .product-card > div:first-child { border-radius: 0; }
-html[data-radius='round'] .product-card { border-radius: 20px; }
-html[data-radius='round'] .product-card > div:first-child { border-radius: 14px; }
+html[data-radius='round'] .product-card { --card-r: 20px; }
 /* 欄數 */
 html[data-columns='2-3'] .store-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 html[data-columns='1-3'] .store-grid { grid-template-columns: repeat(1, minmax(0, 1fr)); }

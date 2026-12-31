@@ -45,7 +45,7 @@ export function MonthGrid({ month, value, onPick, marks, min, max, today, compac
           const n = marks?.[d] ?? 0;
           return (
             <button key={d} type="button" disabled={Boolean(off)} onClick={() => onPick(d)} aria-pressed={on} aria-label={`${d}${n ? `,${n} 筆預約` : ''}`}
-              className={`relative mx-auto flex ${compact ? 'h-8 w-8' : 'h-9 w-9'} flex-col items-center justify-center rounded-full text-sm! disabled:opacity-30 ${on ? 'bg-[#1f1b19] font-semibold! text-white' : d === today ? 'font-semibold! text-[#9a3b2e] ring-1 ring-[#e3cfc7]' : 'text-[#3d3631]'}`}>
+              className={`tap-44 relative mx-auto flex ${compact ? 'h-8 w-8' : 'h-9 w-9'} flex-col items-center justify-center rounded-full text-sm! disabled:opacity-30 ${on ? 'bg-[#1f1b19] font-semibold! text-white' : d === today ? 'font-semibold! text-[#9a3b2e] ring-1 ring-[#e3cfc7]' : 'text-[#3d3631]'}`}>
               <span className="leading-none">{Number(d.slice(8))}</span>
               {n ? <span className={`absolute bottom-1 h-1 w-1 rounded-full ${on ? 'bg-white' : n >= 4 ? 'bg-[#b5523f]' : 'bg-[#c99a6b]'}`} /> : null}
             </button>
@@ -72,9 +72,9 @@ export function DateField({ value, onChange, min, max, marks, placeholder = '選
       {open ? (
         <div className="mt-1.5 rounded-2xl border border-[#e5ded4] bg-white p-2.5 shadow-sm">
           <div className="mb-1 flex items-center justify-between">
-            <button type="button" onClick={() => setMonth(shiftMonth(month, -1))} aria-label="上個月" className="h-8 w-8 rounded-full text-lg! text-[#6b6156]">‹</button>
+            <button type="button" onClick={() => setMonth(shiftMonth(month, -1))} aria-label="上個月" className="tap-44 relative h-8 w-8 rounded-full text-lg! text-[#6b6156]">‹</button>
             <span className="text-sm! font-semibold!">{month.slice(0, 4)} 年 {Number(month.slice(5, 7))} 月</span>
-            <button type="button" onClick={() => setMonth(shiftMonth(month, 1))} aria-label="下個月" className="h-8 w-8 rounded-full text-lg! text-[#6b6156]">›</button>
+            <button type="button" onClick={() => setMonth(shiftMonth(month, 1))} aria-label="下個月" className="tap-44 relative h-8 w-8 rounded-full text-lg! text-[#6b6156]">›</button>
           </div>
           <MonthGrid month={month} value={value} min={min} max={max} marks={marks} compact onPick={(d) => { onChange(d); setOpen(false); }} />
         </div>

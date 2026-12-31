@@ -77,7 +77,7 @@ export default function HeroCarousel({ banners, ratio, priority = true }: { bann
                 key={banner.id}
                 onClick={() => go(i)}
                 aria-label={`第 ${i + 1} 張`}
-                className={`h-2 rounded-full border border-white/80 transition-all ${
+                className={`relative h-2 rounded-full border border-white/80 transition-all after:absolute after:-inset-x-[5px] after:-inset-y-[19px] after:content-[''] ${
                   i === realIndex ? 'w-2 bg-[var(--c-surface)]' : 'w-2 bg-transparent hover:bg-[var(--c-surface)]/60'
                 }`}
               />

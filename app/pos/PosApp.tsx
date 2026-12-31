@@ -279,12 +279,12 @@ export default function PosApp() {
                 </span>
               </button>
               <div className="flex shrink-0 items-center gap-1">
-                <button type="button" aria-label="減少" onClick={() => setLines((list) => (l.quantity <= 1 ? list.filter((x) => x.id !== l.id) : list.map((x) => (x.id === l.id ? { ...x, quantity: x.quantity - 1 } : x))))} className="h-9 w-9 rounded-lg border border-[#d7c9bd] text-lg! active:bg-[#f3ede4]">−</button>
+                <button type="button" aria-label="減少" onClick={() => setLines((list) => (l.quantity <= 1 ? list.filter((x) => x.id !== l.id) : list.map((x) => (x.id === l.id ? { ...x, quantity: x.quantity - 1 } : x))))} className="tap-44 relative h-9 w-9 rounded-lg border border-[#d7c9bd] text-lg! active:bg-[#f3ede4]">−</button>
                 <span className="w-7 text-center text-sm! font-semibold! tabular-nums!">{l.quantity}</span>
                 <button type="button" aria-label="增加" onClick={() => {
                   if (product && !settings.allowOversell && inCart(l.productId, l.variant) + 1 > stockOf(product, l.variant)) { uiToast(`庫存只剩 ${stockOf(product, l.variant)}`); return; }
                   setLines((list) => list.map((x) => (x.id === l.id ? { ...x, quantity: x.quantity + 1 } : x)));
-                }} className="h-9 w-9 rounded-lg border border-[#d7c9bd] text-lg! active:bg-[#f3ede4]">+</button>
+                }} className="tap-44 relative h-9 w-9 rounded-lg border border-[#d7c9bd] text-lg! active:bg-[#f3ede4]">+</button>
               </div>
               <span className="w-[68px] shrink-0 text-right text-sm! font-semibold! tabular-nums!">{posMoney(l.price * l.quantity)}</span>
             </div>

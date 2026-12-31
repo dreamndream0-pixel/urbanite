@@ -788,7 +788,7 @@ function FavoritesDrawer({
           <h2 className="flex items-center gap-2 text-xl font-semibold text-[var(--c-sale)]">
             <IconHeart filled /> <span className="text-[var(--c-text)]">收藏清單</span>
           </h2>
-          <button className="rounded-md p-1 hover:bg-[var(--c-soft)]" onClick={onClose} aria-label="關閉">
+          <button className="tap-44 relative rounded-md p-1 hover:bg-[var(--c-soft)]" onClick={onClose} aria-label="關閉">
             <IconClose />
           </button>
         </div>
@@ -1029,7 +1029,7 @@ function Footer({ settings, logoUrl, homeHref }: { settings: SiteSettings | null
           <p>Copyright © {copyrightStartYear}-{copyrightEndYear} {settings && settings.platform === false ? brandName : 'URBANITE-TW'}. All rights reserved.</p>
           <div className="flex gap-6">
             {footerPolicyLinks.map((link) => (
-              <a key={link.label} href={link.href} className="hover:text-[var(--c-text)]">{link.label}</a>
+              <a key={link.label} href={link.href} className="tap-44 relative hover:text-[var(--c-text)]">{link.label}</a>
             ))}
           </div>
         </div>
@@ -1183,7 +1183,7 @@ function FooterFeatureIcon({ icon }: { icon: 'box' | 'shirt' | 'truck' | 'servic
 }
 
 function FooterLink({ item, sectionTitle }: { item: FooterLinkItem; sectionTitle: string }) {
-  return <a href={getFooterLinkHref(item, sectionTitle)} className="block hover:text-[var(--c-text)] hover:underline">{item.subtitle}</a>;
+  return <a href={getFooterLinkHref(item, sectionTitle)} className="tap-44 relative block hover:text-[var(--c-text)] hover:underline">{item.subtitle}</a>;
 }
 
 function getFooterLinkHref(item: FooterLinkItem, sectionTitle: string) {
@@ -1199,8 +1199,8 @@ function SocialLink({ href, label, image, children }: { href?: string; label: st
   const content = image ? <img src={image} alt="" className="h-full w-full rounded-full object-cover" /> : brand ? <SocialBrandIcon brand={brand} /> : children;
   if (brand && active) {
     return (
-      <a href={href} aria-label={label} target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noreferrer' : undefined} className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full transition hover:opacity-80">
-        {content}
+      <a href={href} aria-label={label} target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noreferrer' : undefined} className="tap-44 relative flex h-9 w-9 items-center justify-center rounded-full transition hover:opacity-80">
+        <span className="flex h-full w-full items-center justify-center overflow-hidden rounded-full">{content}</span>
       </a>
     );
   }
@@ -1217,9 +1217,9 @@ function SocialLink({ href, label, image, children }: { href?: string; label: st
       aria-label={label}
       target={href.startsWith('http') ? '_blank' : undefined}
       rel={href.startsWith('http') ? 'noreferrer' : undefined}
-      className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-[var(--c-button)] text-xs font-bold text-[var(--c-button-text)] transition hover:bg-[var(--c-button-hover)]"
+      className="tap-44 relative flex h-9 w-9 items-center justify-center rounded-full bg-[var(--c-button)] text-xs font-bold text-[var(--c-button-text)] transition hover:bg-[var(--c-button-hover)]"
     >
-      {content}
+      <span className="flex h-full w-full items-center justify-center overflow-hidden rounded-full">{content}</span>
     </a>
   );
 }
@@ -1276,7 +1276,7 @@ export function ProductCard({
         />
       </div>
       <div className="mt-3 flex flex-1 flex-col px-1">
-        <Link href={productHref} className="hover:text-[var(--c-sale)]">
+        <Link href={productHref} className="tap-44 relative block hover:text-[var(--c-sale)]">
           <h3 className="store-title line-clamp-1 text-sm font-semibold leading-5">{product.name}</h3>
           <p className="mt-1 line-clamp-1 text-xs text-[var(--c-muted)]">{plainText(product.tagline)}</p>
         </Link>
@@ -1297,7 +1297,7 @@ export function ProductCard({
             <button
               onClick={onAdd}
               aria-label={`將 ${product.name} 加入購物車`}
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--c-button)] text-[var(--c-button-text)] transition hover:bg-[var(--c-button-hover)]"
+              className="tap-44 relative flex h-10 w-10 items-center justify-center rounded-full bg-[var(--c-button)] text-[var(--c-button-text)] transition hover:bg-[var(--c-button-hover)]"
             >
               <IconCart />
             </button>
@@ -1344,7 +1344,7 @@ function SideMenu({
       >
         <div className="flex items-center justify-between border-b border-[var(--c-border)] px-5 py-4">
           <span className="text-sm font-semibold tracking-[0.2em] text-[var(--c-muted)]">MENU</span>
-          <button onClick={onClose} aria-label="關閉選單" className="rounded-md p-1 hover:bg-[var(--c-soft)]">
+          <button onClick={onClose} aria-label="關閉選單" className="tap-44 relative rounded-md p-1 hover:bg-[var(--c-soft)]">
             <IconClose />
           </button>
         </div>
@@ -1402,7 +1402,7 @@ function SideMenu({
                             key={s.slug}
                             tabIndex={isOpen ? 0 : -1}
                             onClick={() => onSelect(s.slug)}
-                            className={`block w-full py-2 text-left text-sm transition ${
+                            className={`block w-full py-3 text-left text-sm transition ${
                               current === s.slug ? 'font-semibold text-[var(--c-text)]' : 'text-[var(--c-muted)] hover:text-[var(--c-text)]'
                             }`}
                           >
@@ -1470,7 +1470,7 @@ function CartDrawer({
       >
         <div className="flex items-center justify-between border-b border-[var(--c-border)] px-5 py-4">
           <h2 className="text-xl font-semibold">購物車</h2>
-          <button className="rounded-md p-1 hover:bg-[var(--c-soft)]" onClick={onClose} aria-label="關閉">
+          <button className="tap-44 relative rounded-md p-1 hover:bg-[var(--c-soft)]" onClick={onClose} aria-label="關閉">
             <IconClose />
           </button>
         </div>
@@ -1552,7 +1552,7 @@ function CartDrawer({
                       <Link
                         href={`/products/${encodeURIComponent(product.id)}`}
                         onClick={onClose}
-                        className="line-clamp-1 text-sm font-medium hover:text-[var(--c-sale)]"
+                        className="-my-3 block truncate py-3 text-sm font-medium hover:text-[var(--c-sale)]"
                       >
                         {product.name}
                       </Link>
@@ -1562,7 +1562,7 @@ function CartDrawer({
                     </div>
                     <button
                       onClick={() => onAdd(product)}
-                      className="shrink-0 rounded-full border border-[var(--c-text)] px-3 py-1.5 text-xs font-semibold hover:bg-[var(--c-button)] hover:text-white"
+                      className="tap-44 relative shrink-0 rounded-full border border-[var(--c-text)] px-3 py-1.5 text-xs font-semibold hover:bg-[var(--c-button)] hover:text-white"
                     >
                       加入
                     </button>
@@ -1657,7 +1657,7 @@ function QuickAddModal({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex justify-end">
-          <button onClick={onClose} aria-label="關閉" className="rounded-md p-1 hover:bg-[var(--c-soft)]">
+          <button onClick={onClose} aria-label="關閉" className="tap-44 relative rounded-md p-1 hover:bg-[var(--c-soft)]">
             <IconClose />
           </button>
         </div>
