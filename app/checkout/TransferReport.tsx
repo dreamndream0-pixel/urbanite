@@ -23,7 +23,7 @@ export default function TransferReport({ orderId }: { orderId: string }) {
     return <p className="mx-auto mt-4 max-w-sm rounded-xl bg-[#eef8f1] px-4 py-3 text-sm text-[#1f5a35]">已收到匯款後五碼 {last5},店家核對後會更新付款狀態。</p>;
   }
   return (
-    <div className="mx-auto mt-4 max-w-sm rounded-xl border border-[var(--c-border)] bg-white p-4 text-left">
+    <div className="mx-auto mt-4 max-w-sm rounded-xl border border-[var(--c-border)] bg-[var(--c-surface)] p-4 text-left">
       <p className="text-sm font-semibold">已完成轉帳?填寫匯款帳號後五碼</p>
       <p className="mt-0.5 text-xs text-[var(--c-muted)]">方便店家核對款項,也可以之後再到「我的訂單」回報。</p>
       <div className="mt-3 flex gap-2">

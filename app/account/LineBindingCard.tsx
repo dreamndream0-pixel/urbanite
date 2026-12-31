@@ -66,7 +66,7 @@ export default function LineBindingRow() {
             <LineMark size={14} />
           </span>
           <span className="min-w-0 flex-1 truncate text-sm">
-            <span className="font-semibold text-[#1f7a44]">LINE 已綁定</span>
+            <span className="font-semibold text-[var(--c-success)]">LINE 已綁定</span>
             {status.displayName ? <span className="text-[var(--c-muted)]">・{status.displayName}</span> : null}
           </span>
           <button
@@ -90,7 +90,7 @@ export default function LineBindingRow() {
           <span className="min-w-0 flex-1 text-xs leading-5 text-[var(--c-text2)]">{status.available === false ? '商店尚未開放 LINE 通知' : '訂閱後可在 LINE 收到訂單通知、查詢訂單狀態'}</span>
         </div>
       )}
-      {notice && notice.text ? <p className={`mt-1.5 text-xs ${notice.ok ? 'text-[#1f7a44]' : 'text-[#c0392b]'}`}>{notice.text}</p> : null}
+      {notice && notice.text ? <p className={`mt-1.5 text-xs ${notice.ok ? 'text-[var(--c-success)]' : 'text-[var(--c-danger)]'}`}>{notice.text}</p> : null}
     </div>
   );
 }

@@ -18,6 +18,9 @@
   --c-button: #1f1b19;
   --c-button-text: #ffffff;
   --c-button-hover: color-mix(in srgb, var(--c-button) 84%, var(--c-button-text));
+  /* 狀態色:錯誤 / 成功 */
+  --c-danger: #c0392b;
+  --c-success: #1f7a44;
 
   --background: var(--c-bg);
   --foreground: var(--c-text);
@@ -49,6 +52,39 @@
   --shadow-lg: 0 1px 1px rgb(31 27 25 / 0.03), 0 2px 4px rgb(31 27 25 / 0.04), 0 6px 10px rgb(31 27 25 / 0.05), 0 14px 24px rgb(31 27 25 / 0.06), 0 24px 40px rgb(31 27 25 / 0.05);
   --shadow-xl: 0 1px 1px rgb(31 27 25 / 0.03), 0 3px 6px rgb(31 27 25 / 0.04), 0 8px 14px rgb(31 27 25 / 0.05), 0 18px 30px rgb(31 27 25 / 0.06), 0 32px 52px rgb(31 27 25 / 0.06);
   --shadow-2xl: 0 1px 1px rgb(31 27 25 / 0.03), 0 3px 6px rgb(31 27 25 / 0.04), 0 8px 14px rgb(31 27 25 / 0.05), 0 16px 28px rgb(31 27 25 / 0.06), 0 30px 48px rgb(31 27 25 / 0.07), 0 48px 80px rgb(31 27 25 / 0.08);
+}
+
+/* 設計基準:圓角只用四級 4 / 8 / 14 / 24(膠囊用 rounded-full);動態統一 200ms 與同一條緩動曲線 */
+@theme {
+  --radius-xs: 4px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
+  --radius-xl: 14px;
+  --radius-2xl: 14px;
+  --radius-3xl: 24px;
+  --radius-4xl: 24px;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+  /* 鍵盤焦點框:全站一致(滑鼠、手指點擊不會出現) */
+  :is(a, button, summary, [role='button'], [role='tab'], [tabindex]):focus-visible {
+    outline: 2px solid var(--c-brand);
+    outline-offset: 2px;
+  }
+  /* 按壓回饋:按下去立刻縮一點,放開彈回 */
+  :is(button, [role='button']):not(:disabled):not([aria-hidden]):not([role='switch']) {
+    transition: scale 120ms var(--ease-out);
+  }
+  :is(button, [role='button']):not(:disabled):not([aria-hidden]):not([role='switch']):active {
+    scale: 0.97;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(button, [role='button']):active { scale: 1 !important; }
 }
 
 @theme inline {
@@ -151,6 +187,8 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  /* 數字等寬:價格、數量上下對齊,變動時不會左右跳 */
+  font-variant-numeric: tabular-nums;
 }
 
 button,
@@ -593,4 +631,26 @@ html[data-heading='serif'] .store-title { font-family: 'Noto Serif TC', 'Songti 
 /* 後台:格線(grid)裡的區塊不能被內容撐寬(長網址、橫向捲動的標籤列會把整頁撐出螢幕、標題列只剩一半) */
 .admin-root .grid > * {
   min-width: 0;
+}
+
+/* 後台(觸控裝置):按鈕與連結實際尺寸至少 44px(開關、疊在圖片上的小鈕、極小圖示除外) */
+@media (pointer: coarse) {
+  .admin-root :is(button, a[href], summary):not([role='switch']):not([class~='absolute']):not([class~='fixed']):not([class*='h-4 ']):not([class*='h-5 ']) {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* 圖片載入中的骨架:一道淡淡的光掃過,載入完成後移除 */
+@keyframes img-skeleton {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+.img-skeleton {
+  background-image: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--c-text) 7%, transparent) 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: img-skeleton 1.4s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .img-skeleton { animation: none; }
 }

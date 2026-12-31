@@ -155,7 +155,7 @@ export default function RegisterClient({
                   setNotice(null);
                 }}
                 className={`rounded-full py-2.5 text-sm font-semibold transition ${
-                  tab === 'email' ? 'bg-[var(--c-gold)] text-white' : 'text-[#8a8a8a]'
+                  tab === 'email' ? 'bg-[var(--c-gold)] text-white' : 'text-[var(--c-muted)]'
                 }`}
               >
                 Email 註冊
@@ -167,7 +167,7 @@ export default function RegisterClient({
                   setNotice(null);
                 }}
                 className={`rounded-full py-2.5 text-sm font-semibold transition ${
-                  tab === 'phone' ? 'bg-[var(--c-gold)] text-white' : 'text-[#8a8a8a]'
+                  tab === 'phone' ? 'bg-[var(--c-gold)] text-white' : 'text-[var(--c-muted)]'
                 }`}
               >
                 手機註冊
@@ -180,7 +180,7 @@ export default function RegisterClient({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="姓名（選填）"
-                className="w-full border-0 border-b border-[#dedede] px-0 py-3 text-lg outline-none placeholder:text-[#9a9a9a] focus:border-[var(--c-gold)]"
+                className="w-full border-0 border-b border-[var(--c-border)] px-0 py-3 text-lg outline-none placeholder:text-[var(--c-muted)] focus:border-[var(--c-gold)]"
               />
               {tab === 'email' ? (
                 <input
@@ -188,7 +188,7 @@ export default function RegisterClient({
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="電子郵件"
                   autoComplete="email"
-                  className="w-full border-0 border-b border-[#dedede] px-0 py-3 text-lg outline-none placeholder:text-[#9a9a9a] focus:border-[var(--c-gold)]"
+                  className="w-full border-0 border-b border-[var(--c-border)] px-0 py-3 text-lg outline-none placeholder:text-[var(--c-muted)] focus:border-[var(--c-gold)]"
                 />
               ) : (
                 <input
@@ -197,7 +197,7 @@ export default function RegisterClient({
                   placeholder="手機號碼（含國碼，如 +886912345678）"
                   autoComplete="tel"
                   disabled={otpSent}
-                  className="w-full border-0 border-b border-[#dedede] px-0 py-3 text-lg outline-none placeholder:text-[#9a9a9a] focus:border-[var(--c-gold)] disabled:opacity-60"
+                  className="w-full border-0 border-b border-[var(--c-border)] px-0 py-3 text-lg outline-none placeholder:text-[var(--c-muted)] focus:border-[var(--c-gold)] disabled:opacity-60"
                 />
               )}
               <div className="relative">
@@ -208,7 +208,7 @@ export default function RegisterClient({
                   placeholder="設定密碼"
                   autoComplete="new-password"
                   disabled={otpSent}
-                  className="w-full border-0 border-b border-[#dedede] px-0 py-3 pr-12 text-lg outline-none placeholder:text-[#9a9a9a] focus:border-[var(--c-gold)] disabled:opacity-60"
+                  className="w-full border-0 border-b border-[var(--c-border)] px-0 py-3 pr-12 text-lg outline-none placeholder:text-[var(--c-muted)] focus:border-[var(--c-gold)] disabled:opacity-60"
                 />
                 <button
                   type="button"
@@ -225,16 +225,16 @@ export default function RegisterClient({
                   onChange={(e) => setOtp(e.target.value)}
                   placeholder="手機驗證碼"
                   inputMode="numeric"
-                  className="w-full border-0 border-b border-[#dedede] px-0 py-3 text-lg outline-none placeholder:text-[#9a9a9a] focus:border-[var(--c-gold)]"
+                  className="w-full border-0 border-b border-[var(--c-border)] px-0 py-3 text-lg outline-none placeholder:text-[var(--c-muted)] focus:border-[var(--c-gold)]"
                 />
               )}
             </div>
 
             {error && (
-              <p className="mt-6 rounded-lg bg-[#fdecec] px-4 py-2 text-sm text-[#c0392b]">{error}</p>
+              <p className="mt-6 rounded-lg bg-[#fdecec] px-4 py-2 text-sm text-[var(--c-danger)]">{error}</p>
             )}
             {notice && (
-              <p className="mt-6 rounded-lg bg-[#e9f7ee] px-4 py-2 text-sm text-[#1f7a44]">{notice}</p>
+              <p className="mt-6 rounded-lg bg-[#e9f7ee] px-4 py-2 text-sm text-[var(--c-success)]">{notice}</p>
             )}
 
             <button
@@ -255,7 +255,7 @@ export default function RegisterClient({
 
             {isCard ? (
               <>
-                <div className="mt-10 flex items-center gap-3 text-sm text-[#7d7d7d]">
+                <div className="mt-10 flex items-center gap-3 text-sm text-[var(--c-muted)]">
                   <span className="h-px flex-1 bg-[#9b9b9b]" />
                   <span>或使用其他方式註冊</span>
                   <span className="h-px flex-1 bg-[#9b9b9b]" />
@@ -266,7 +266,7 @@ export default function RegisterClient({
               </>
             ) : null}
 
-            <p className="mt-8 text-center text-sm text-[#8a8a8a]">
+            <p className="mt-8 text-center text-sm text-[var(--c-muted)]">
               已經是會員？{' '}
               <Link href={loginHref} className="font-semibold text-[var(--c-gold)]">
                 前往登入

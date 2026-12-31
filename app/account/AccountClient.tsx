@@ -530,7 +530,7 @@ function ProfileTab({
             <button type="button" onClick={() => setExpandedRecipient(null)} className="rounded-full bg-[var(--c-brand)] px-5 py-1.5 text-sm font-semibold text-white">
               完成
             </button>
-            <button type="button" onClick={() => removeRecipient(i)} className="text-sm font-semibold text-[#c0392b]">
+            <button type="button" onClick={() => removeRecipient(i)} className="text-sm font-semibold text-[var(--c-danger)]">
               刪除此收件人
             </button>
           </div>
@@ -718,7 +718,7 @@ function ProfileTab({
 
       {msg && (
         <div className="pointer-events-none fixed inset-0 z-[9999] flex items-center justify-center px-4">
-          <div className={`center-toast rounded-full px-5 py-3 text-sm font-semibold text-white shadow-lg ${msg.type === 'ok' ? 'bg-[#1f7a44]' : 'bg-[#c0392b]'}`}>
+          <div className={`center-toast rounded-full px-5 py-3 text-sm font-semibold text-white shadow-lg ${msg.type === 'ok' ? 'bg-[var(--c-success)]' : 'bg-[var(--c-danger)]'}`}>
             {msg.text}
           </div>
         </div>
@@ -1171,7 +1171,7 @@ function OrderRecordCard({
             <p className="truncate text-base font-semibold text-[var(--c-text)]">{firstItem?.name ?? '訂單商品'}</p>
             <p className="mt-2 text-sm text-[var(--c-text2)]">{itemCount} 件商品</p>
             {order.cancel_status && order.cancel_status !== '' ? (
-              <p className="mt-1 text-xs font-semibold text-[#c0392b]">{CANCEL_STATUS_LABEL[order.cancel_status] ?? ''}</p>
+              <p className="mt-1 text-xs font-semibold text-[var(--c-danger)]">{CANCEL_STATUS_LABEL[order.cancel_status] ?? ''}</p>
             ) : null}
           </div>
           <div className="text-right">
@@ -1435,7 +1435,7 @@ function OrderModal({
           {/* 取消申請狀態 */}
           {order.cancel_status && order.cancel_status !== '' ? (
             <div className="rounded-xl border border-[#e8d6d0] bg-[#fbf3f0] p-4">
-              <p className="text-sm font-semibold text-[#c0392b]">{CANCEL_STATUS_LABEL[order.cancel_status] ?? ''}</p>
+              <p className="text-sm font-semibold text-[var(--c-danger)]">{CANCEL_STATUS_LABEL[order.cancel_status] ?? ''}</p>
               {order.cancel_reason ? <p className="mt-1 text-xs text-[var(--c-muted)]">你的原因：{order.cancel_reason}</p> : null}
               {order.cancel_response ? <p className="mt-1 text-xs text-[var(--c-text2)]">賣家回覆：{order.cancel_response}</p> : null}
             </div>
@@ -1444,7 +1444,7 @@ function OrderModal({
           {/* 操作 */}
           <ManualFulfillmentAction order={order} action="complete" onUpdated={onOrderChange} />
           {canPayNow(order) && awaitingPayment(order) && !isPaymentReported(order) && order.created_at ? (
-            <p className="mb-2 text-sm text-[#c0392b]">
+            <p className="mb-2 text-sm text-[var(--c-danger)]">
               請於 {paymentDeadline(order.created_at).toLocaleString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })} 前完成付款,逾期將自動取消訂單。
             </p>
           ) : null}
@@ -1506,7 +1506,7 @@ function OrderModal({
                 <div key={r.id} className="rounded-lg bg-[var(--c-surface)] p-3 text-sm">
                   <div className="flex items-center justify-between">
                     <span className="font-medium">{r.return_no}</span>
-                    <span className="font-semibold text-[#c0392b]">{RETURN_STATUS_LABEL[r.status] ?? r.status}</span>
+                    <span className="font-semibold text-[var(--c-danger)]">{RETURN_STATUS_LABEL[r.status] ?? r.status}</span>
                   </div>
                   <p className="mt-1 text-xs text-[var(--c-muted)]">
                     {r.items.map((it) => `${it.name}${it.variant ? `(${it.variant})` : ''}×${it.quantity}`).join('、')}
@@ -1746,7 +1746,7 @@ function ReturnRequestModal({ order, returnInfo, onClose, onDone }: { order: Ord
         </div>
       ) : null}
 
-      {err ? <p className="mt-2 text-sm text-[#c0392b]">{err}</p> : null}
+      {err ? <p className="mt-2 text-sm text-[var(--c-danger)]">{err}</p> : null}
       <div className="mt-4 flex gap-2">
         <button onClick={onClose} className="flex-1 rounded-full border border-[var(--c-border-strong)] px-4 py-3 font-semibold text-[var(--c-text2)] hover:bg-[var(--c-soft)]">先不要</button>
         <button onClick={submit} disabled={busy} className="flex-1 rounded-full bg-[var(--c-sale)] px-4 py-3 font-semibold text-white disabled:opacity-60">送出退貨申請</button>
@@ -1820,7 +1820,7 @@ function CancelRequestModal({ order, onClose, onDone }: { order: Order; onClose:
           className="mb-3 w-full rounded-lg border border-[var(--c-border)] px-3 py-2.5 text-sm"
         />
       ) : null}
-      {err ? <p className="mb-3 text-sm text-[#c0392b]">{err}</p> : null}
+      {err ? <p className="mb-3 text-sm text-[var(--c-danger)]">{err}</p> : null}
       <div className="flex gap-2">
         <button onClick={onClose} className="flex-1 rounded-full border border-[var(--c-border-strong)] px-4 py-3 font-semibold text-[var(--c-text2)] hover:bg-[var(--c-soft)]">先不要</button>
         <button onClick={submit} disabled={busy} className="flex-1 rounded-full bg-[var(--c-sale)] px-4 py-3 font-semibold text-white disabled:opacity-60">送出申請</button>
@@ -1900,9 +1900,9 @@ function PayTransferModal({ order, account, onClose, onDone }: { order: Order; a
         </div>
 
         {order.payment_proof_url ? (
-          <p className="text-xs text-[#1f7a44]">已上傳截圖，可再上傳覆蓋。</p>
+          <p className="text-xs text-[var(--c-success)]">已上傳截圖，可再上傳覆蓋。</p>
         ) : null}
-        {err ? <p className="text-sm text-[#c0392b]">{err}</p> : null}
+        {err ? <p className="text-sm text-[var(--c-danger)]">{err}</p> : null}
 
         <div className="flex gap-2">
           <button onClick={onClose} className="flex-1 rounded-full border border-[var(--c-border-strong)] px-4 py-3 font-semibold text-[var(--c-text2)] hover:bg-[var(--c-soft)]">關閉</button>

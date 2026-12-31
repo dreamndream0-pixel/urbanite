@@ -419,7 +419,7 @@ export default function ProductDetailClient({ product: initialProduct, homeHref 
                 {!allSpecsChosen ? (
                   <span className="text-[var(--c-muted)]">請選擇完整規格</span>
                 ) : soldOut ? (
-                  <span className="font-semibold text-[#c0392b]">此規格已售完</span>
+                  <span className="font-semibold text-[var(--c-danger)]">此規格已售完</span>
                 ) : (
                   <span className="product-stock-count text-[var(--c-muted)]">庫存：{variantInventory} 件</span>
                 )}
@@ -488,7 +488,7 @@ export default function ProductDetailClient({ product: initialProduct, homeHref 
                 +
               </button>
             </div>
-            {allSpecsChosen && !soldOut && quantity >= maxQty ? <p role="status" className="mt-2 text-xs text-[#c0392b]">{maxQty === 0 ? '購物車已達此規格的庫存上限' : `最多還可加入 ${maxQty} 件（已扣除購物車數量）`}</p> : null}
+            {allSpecsChosen && !soldOut && quantity >= maxQty ? <p role="status" className="mt-2 text-xs text-[var(--c-danger)]">{maxQty === 0 ? '購物車已達此規格的庫存上限' : `最多還可加入 ${maxQty} 件（已扣除購物車數量）`}</p> : null}
           </section>
 
           <div className="mt-3 grid grid-cols-2 gap-2">
@@ -586,7 +586,7 @@ export default function ProductDetailClient({ product: initialProduct, homeHref 
           added ? 'translate-y-0 opacity-100' : '-translate-y-2 opacity-0'
         }`}
       >
-        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#1f7a44] text-white"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7" /></svg></span>
+        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[var(--c-success)] text-white"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7" /></svg></span>
         已加入購物車
       </div>
     </main>

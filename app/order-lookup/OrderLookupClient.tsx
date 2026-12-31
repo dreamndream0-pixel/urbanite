@@ -52,10 +52,10 @@ export default function OrderLookupClient() {
           <form onSubmit={submit} className="mt-6 space-y-3 rounded-2xl bg-[var(--c-surface)] p-6 shadow-sm">
             <p className="text-sm text-[var(--c-muted)]">輸入訂單編號,以及下單時填寫的手機號碼或 Email。訂單編號在訂單成立頁和訂單確認信裡。</p>
             <label className="block text-sm">訂單編號
-              <input value={no} onChange={(e) => setNo(e.target.value.toUpperCase().replace(/\s/g, ''))} placeholder="例:UR202610230001" autoComplete="off" className="mt-1 w-full rounded-lg border border-[var(--c-border)] bg-white px-4 py-3 text-base tracking-wider" />
+              <input value={no} onChange={(e) => setNo(e.target.value.toUpperCase().replace(/\s/g, ''))} placeholder="例:UR202610230001" autoComplete="off" className="mt-1 w-full rounded-lg border border-[var(--c-border)] bg-[var(--c-surface)] px-4 py-3 text-base tracking-wider" />
             </label>
             <label className="block text-sm">手機號碼或 Email
-              <input value={contact} onChange={(e) => setContact(e.target.value)} placeholder="0912345678 或 you@example.com" autoComplete="tel" className="mt-1 w-full rounded-lg border border-[var(--c-border)] bg-white px-4 py-3 text-base" />
+              <input value={contact} onChange={(e) => setContact(e.target.value)} placeholder="0912345678 或 you@example.com" autoComplete="tel" className="mt-1 w-full rounded-lg border border-[var(--c-border)] bg-[var(--c-surface)] px-4 py-3 text-base" />
             </label>
             {error ? <p role="alert" className="text-sm text-[var(--c-sale)]">{error}</p> : null}
             <button type="submit" disabled={busy} className="w-full rounded-full bg-[var(--c-button)] py-3 font-semibold text-[var(--c-button-text)] disabled:opacity-50">{busy ? '查詢中…' : '查詢訂單'}</button>

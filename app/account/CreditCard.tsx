@@ -80,7 +80,7 @@ export default function CreditCard({ data }: { data: MemberCredit }) {
                 {data.entries.map((e) => (
                   <div key={e.id} className="flex items-center justify-between gap-3 py-2">
                     <div className="min-w-0"><p>{KIND_LABEL[e.kind] ?? e.kind}</p><p className="truncate text-[11px] text-[var(--c-muted)]">{new Date(e.created_at).toLocaleDateString('zh-TW')}{e.note && e.kind === 'adjust' ? `・${e.note}` : ''}</p></div>
-                    <span className={`shrink-0 font-semibold ${e.amount >= 0 ? 'text-[#1f7a44]' : 'text-[#9a4d42]'}`}>{e.amount >= 0 ? '+' : ''}{money(e.amount).replace('NT$-', '-NT$')}</span>
+                    <span className={`shrink-0 font-semibold ${e.amount >= 0 ? 'text-[var(--c-success)]' : 'text-[#9a4d42]'}`}>{e.amount >= 0 ? '+' : ''}{money(e.amount).replace('NT$-', '-NT$')}</span>
                   </div>
                 ))}
               </div>

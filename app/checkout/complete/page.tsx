@@ -85,19 +85,19 @@ function CompleteInner() {
             </>
           ) : paid ? (
             <>
-              <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-[#e9f7ee] text-[#1f7a44]">
+              <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-[#e9f7ee] text-[var(--c-success)]">
                 <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7" /></svg>
               </div>
-              <p className="text-lg font-semibold text-[#1f7a44]">付款成功,訂單成立!</p>
+              <p className="text-lg font-semibold text-[var(--c-success)]">付款成功,訂單成立!</p>
               {orderNo && <p className="mt-2 text-[var(--c-text2)]">單號:{orderNo}</p>}
               <p className="mt-1 text-sm text-[var(--c-muted)]">我們會盡快為你備貨,感謝購買。</p>
             </>
           ) : failed ? (
             <>
-              <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-[#fdecec] text-[#c0392b]">
+              <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-[#fdecec] text-[var(--c-danger)]">
                 <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
               </div>
-              <p className="text-lg font-semibold text-[#c0392b]">付款未完成</p>
+              <p className="text-lg font-semibold text-[var(--c-danger)]">付款未完成</p>
               {orderNo && <p className="mt-2 text-[var(--c-text2)]">單號:{orderNo}</p>}
               <p className="mt-1 text-sm text-[var(--c-muted)]">訂單已保留,你可以重新付款或改用其他方式。</p>
               {orderNo && (

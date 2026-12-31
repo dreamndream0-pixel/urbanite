@@ -55,10 +55,10 @@ export default function LoginClient({
           <div className="flex items-center gap-5">
             {isCard ? null : (
               <>
-                <Link href="/" aria-label="回首頁選單" className="text-[#717171]">
+                <Link href="/" aria-label="回首頁選單" className="text-[var(--c-text2)]">
                   <IconMenu />
                 </Link>
-                <Link href="/" aria-label="搜尋" className="text-[#717171]">
+                <Link href="/" aria-label="搜尋" className="text-[var(--c-text2)]">
                   <IconSearch />
                 </Link>
               </>
@@ -71,7 +71,7 @@ export default function LoginClient({
               <span className="inline-block h-8 w-28 sm:h-10 sm:w-36" aria-hidden />
             )}
           </Link>
-          <div className="flex items-center justify-end gap-5 text-[#717171]">
+          <div className="flex items-center justify-end gap-5 text-[var(--c-text2)]">
             {isCard ? null : (
               <>
                 <IconUser />
@@ -84,7 +84,7 @@ export default function LoginClient({
 
       <div className="mx-auto max-w-md px-8 py-10">
         <div className="relative">
-          <Link href={homeHref} aria-label="回首頁" className="absolute left-0 top-1 text-2xl leading-none text-[#717171]">
+          <Link href={homeHref} aria-label="回首頁" className="absolute left-0 top-1 text-2xl leading-none text-[var(--c-text2)]">
             ←
           </Link>
           <h1 className="text-center text-4xl font-bold tracking-wide">登入</h1>
@@ -102,7 +102,7 @@ export default function LoginClient({
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="電郵或手機號碼"
                 autoComplete="email"
-                className="w-full border-0 border-b border-[#dedede] px-0 py-3 text-lg outline-none placeholder:text-[#9a9a9a] focus:border-[var(--c-gold)]"
+                className="w-full border-0 border-b border-[var(--c-border)] px-0 py-3 text-lg outline-none placeholder:text-[var(--c-muted)] focus:border-[var(--c-gold)]"
               />
               <div className="relative">
                 <input
@@ -111,7 +111,7 @@ export default function LoginClient({
                   type={showPassword ? 'text' : 'password'}
                   placeholder="密碼"
                   autoComplete="current-password"
-                  className="w-full border-0 border-b border-[#dedede] px-0 py-3 pr-12 text-lg outline-none placeholder:text-[#9a9a9a] focus:border-[var(--c-gold)]"
+                  className="w-full border-0 border-b border-[var(--c-border)] px-0 py-3 pr-12 text-lg outline-none placeholder:text-[var(--c-muted)] focus:border-[var(--c-gold)]"
                 />
                 <button
                   type="button"
@@ -137,7 +137,7 @@ export default function LoginClient({
               {busy === 'password' ? '登入中...' : isCard ? '開始建立名片' : '開始購物吧！'}
             </button>
 
-            <div className="mt-10 flex items-center gap-3 text-sm text-[#7d7d7d]">
+            <div className="mt-10 flex items-center gap-3 text-sm text-[var(--c-muted)]">
               <span className="h-px flex-1 bg-[#9b9b9b]" />
               <span>或使用其他方式</span>
               <span className="h-px flex-1 bg-[#9b9b9b]" />
@@ -158,7 +158,7 @@ export default function LoginClient({
                 </Link>
               </div>
               {isCard ? (
-                <div className="mt-9 text-lg leading-8 text-[#8a8a8a]">
+                <div className="mt-9 text-lg leading-8 text-[var(--c-muted)]">
                   <p>加入 URBANLINKS 即可：</p>
                   <ul className="mt-3 list-disc space-y-1 pl-6">
                     <li>免費建立你的個人名片</li>
@@ -168,7 +168,7 @@ export default function LoginClient({
                   <p className="mt-4 text-sm leading-6">用 LINE、Facebook、Google 登入會自動建立帳號;已經是 URBANITE 會員,用同一個帳號登入就可以。</p>
                 </div>
               ) : (
-                <div className="mt-9 text-lg leading-8 text-[#8a8a8a]">
+                <div className="mt-9 text-lg leading-8 text-[var(--c-muted)]">
                   <p>加入會員即可享：</p>
                   <ul className="mt-3 list-disc space-y-1 pl-6">
                     <li>每年生日購物金</li>
@@ -182,7 +182,7 @@ export default function LoginClient({
         )}
 
         {error && (
-          <p className="mt-4 rounded-lg bg-[#fdecec] px-4 py-2 text-sm text-[#c0392b]">{error}</p>
+          <p className="mt-4 rounded-lg bg-[#fdecec] px-4 py-2 text-sm text-[var(--c-danger)]">{error}</p>
         )}
 
       </div>

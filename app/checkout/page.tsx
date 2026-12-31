@@ -665,12 +665,12 @@ export default function CheckoutPage() {
 
         {orderNo ? (() => { const doneText = resolveOrderCompleteTexts(settings?.order_complete_texts); return (
           <div className="rounded-2xl bg-[var(--c-surface)] p-8 text-center shadow-sm">
-            <p className="text-lg font-semibold text-[#1f7a44]">{doneText.title}</p>
+            <p className="text-lg font-semibold text-[var(--c-success)]">{doneText.title}</p>
             <p className="mt-2 text-[var(--c-text2)]">單號：{orderNo}</p>
             {placedOrder ? (
               <div className="mx-auto mt-2 max-w-md">
                 <button type="button" aria-expanded={showOrder} onClick={() => setShowOrder(!showOrder)} className="inline-flex items-center gap-1 text-sm text-[var(--c-text2)] underline underline-offset-4">{showOrder ? '收合訂單' : '展開訂單'}<span aria-hidden="true" className={showOrder ? 'rotate-180' : ''}>▾</span></button>
-                {showOrder ? <div className="mt-3 rounded-xl border border-[var(--c-border)] bg-white p-4"><OrderSummaryView order={placedOrder} /></div> : null}
+                {showOrder ? <div className="mt-3 rounded-xl border border-[var(--c-border)] bg-[var(--c-surface)] p-4"><OrderSummaryView order={placedOrder} /></div> : null}
               </div>
             ) : null}
             <p className="mt-1 whitespace-pre-line text-sm text-[var(--c-muted)]">{doneText.message}</p>
@@ -746,7 +746,7 @@ export default function CheckoutPage() {
                           </span>
                         </div>
                         {item.quantity >= itemLimit(item) ? (
-                          <p role={item.quantity > itemLimit(item) ? 'alert' : 'status'} className="mt-2 text-xs text-[#c0392b]">
+                          <p role={item.quantity > itemLimit(item) ? 'alert' : 'status'} className="mt-2 text-xs text-[var(--c-danger)]">
                             {itemLimit(item) === 0 ? '此商品或規格目前無法購買，請移除。' : item.quantity > itemLimit(item) ? `目前最多可購 ${itemLimit(item)} 件，請調整數量。` : `已達庫存上限（${itemLimit(item)} 件）`}
                           </p>
                         ) : null}
@@ -812,7 +812,7 @@ export default function CheckoutPage() {
                           {coupon.type === 'free_shipping' ? '免運' : coupon.type === 'percent' ? `${coupon.value}% 折扣` : `折抵 ${formatter.format(coupon.value)}`}
                           {coupon.min_spend > 0 ? ` / 滿 ${formatter.format(coupon.min_spend)}` : ''}
                         </span>
-                        <span className={`mt-2 block text-xs ${check?.ok ? 'text-[#1f7a44]' : 'text-[#c0392b]'}`}>
+                        <span className={`mt-2 block text-xs ${check?.ok ? 'text-[var(--c-success)]' : 'text-[var(--c-danger)]'}`}>
                           {check ? (check.ok ? `此訂單可省 ${formatter.format(check.discount)}` : check.error) : '檢查中...'}
                         </span>
                       </button>
@@ -842,7 +842,7 @@ export default function CheckoutPage() {
                 </button>
               </div>
               {discountMsg && (
-                <p role="status" className={`mt-2 text-xs ${applied ? 'text-[#1f7a44]' : 'text-[#c0392b]'}`}>{checkingCoupon ? '正在確認優惠券資格…' : discountMsg}</p>
+                <p role="status" className={`mt-2 text-xs ${applied ? 'text-[var(--c-success)]' : 'text-[var(--c-danger)]'}`}>{checkingCoupon ? '正在確認優惠券資格…' : discountMsg}</p>
               )}
             </section>
 
@@ -872,20 +872,20 @@ export default function CheckoutPage() {
                     </div>
                     <p className="text-xs leading-5 text-[var(--c-muted)]">請填寫要取貨的{selectedShippingMethod.replace(/取貨.*$/, '')}門市,店家會寄到這間門市。</p>
                     <input
-                      className="w-full rounded-lg border border-[var(--c-border)] bg-white px-3 py-2.5 text-sm"
+                      className="w-full rounded-lg border border-[var(--c-border)] bg-[var(--c-surface)] px-3 py-2.5 text-sm"
                       placeholder="門市名稱(必填),例如:7-11 信義門市"
                       value={pickupStore?.store_lgs_type === 'MANUAL' ? pickupStore.store_name : ''}
                       onChange={(e) => setManualStore({ store_name: e.target.value })}
                     />
                     <div className="grid grid-cols-2 gap-2">
                       <input
-                        className="rounded-lg border border-[var(--c-border)] bg-white px-3 py-2.5 text-sm"
+                        className="rounded-lg border border-[var(--c-border)] bg-[var(--c-surface)] px-3 py-2.5 text-sm"
                         placeholder="門市店號(選填)"
                         value={pickupStore?.store_lgs_type === 'MANUAL' && pickupStore.store_id !== 'MANUAL' ? pickupStore.store_id : ''}
                         onChange={(e) => setManualStore({ store_id: e.target.value.trim() })}
                       />
                       <input
-                        className="rounded-lg border border-[var(--c-border)] bg-white px-3 py-2.5 text-sm"
+                        className="rounded-lg border border-[var(--c-border)] bg-[var(--c-surface)] px-3 py-2.5 text-sm"
                         placeholder="門市地址(選填)"
                         value={pickupStore?.store_lgs_type === 'MANUAL' ? pickupStore.store_address : ''}
                         onChange={(e) => setManualStore({ store_address: e.target.value })}
@@ -904,7 +904,7 @@ export default function CheckoutPage() {
                             {pickupStore.store_phone ? <p>{pickupStore.store_phone}</p> : null}
                           </div>
                         ) : (
-                          <p className="mt-1 text-sm text-[#c0392b]">尚未選擇門市</p>
+                          <p className="mt-1 text-sm text-[var(--c-danger)]">尚未選擇門市</p>
                         )}
                       </div>
                       <button
@@ -1041,7 +1041,7 @@ export default function CheckoutPage() {
                 {extraFields.map((fld) => {
                   const value = extra[fld.id] ?? '';
                   const set = (v: string) => setExtra((x) => ({ ...x, [fld.id]: v }));
-                  const cls = 'w-full rounded-lg border border-[var(--c-border)] bg-white px-4 py-3';
+                  const cls = 'w-full rounded-lg border border-[var(--c-border)] bg-[var(--c-surface)] px-4 py-3';
                   const hint = fld.placeholder || `${fld.label}${fld.required ? '' : '(選填)'}`;
                   return (
                     <label key={fld.id} className="block">
@@ -1080,13 +1080,13 @@ export default function CheckoutPage() {
                   <span>{shipping === 0 ? '免運' : formatter.format(shipping)}</span>
                 </div>
                 {applied && (
-                  <div className="flex justify-between text-[#1f7a44]">
+                  <div className="flex justify-between text-[var(--c-success)]">
                     <span>折扣 {applied.code}</span>
                     <span>-{formatter.format(applied.amount)}</span>
                   </div>
                 )}
                 {creditUsed > 0 && (
-                  <div className="flex justify-between text-[#1f7a44]">
+                  <div className="flex justify-between text-[var(--c-success)]">
                     <span>回饋金折抵</span>
                     <span>-{formatter.format(creditUsed)}</span>
                   </div>
@@ -1118,8 +1118,8 @@ export default function CheckoutPage() {
                         <p className="mb-1 font-semibold text-[var(--c-gold)]">訂單金額</p>
                         <div className="flex justify-between text-[var(--c-text2)]"><span>小計</span><span>{formatter.format(subtotal)}</span></div>
                         <div className="flex justify-between text-[var(--c-text2)]"><span>運費</span><span>{shipping === 0 ? '免運' : formatter.format(shipping)}</span></div>
-                        {applied ? <div className="flex justify-between text-[#1f7a44]"><span>折扣 {applied.code}</span><span>-{formatter.format(applied.amount)}</span></div> : null}
-                        {creditUsed > 0 ? <div className="flex justify-between text-[#1f7a44]"><span>回饋金折抵</span><span>-{formatter.format(creditUsed)}</span></div> : null}
+                        {applied ? <div className="flex justify-between text-[var(--c-success)]"><span>折扣 {applied.code}</span><span>-{formatter.format(applied.amount)}</span></div> : null}
+                        {creditUsed > 0 ? <div className="flex justify-between text-[var(--c-success)]"><span>回饋金折抵</span><span>-{formatter.format(creditUsed)}</span></div> : null}
                         <div className="flex justify-between pt-1 font-semibold"><span>應付總額</span><span className="text-[var(--c-sale)]">{formatter.format(total)}</span></div>
                       </div>
                       <div className="border-t border-[#e8d9b6] pt-2">
@@ -1137,7 +1137,7 @@ export default function CheckoutPage() {
               {message && (
                 <p
                   className={`mt-4 rounded-lg px-4 py-2 text-sm ${
-                    message.type === 'ok' ? 'bg-[#e9f7ee] text-[#1f7a44]' : 'bg-[#fdecec] text-[#c0392b]'
+                    message.type === 'ok' ? 'bg-[#e9f7ee] text-[var(--c-success)]' : 'bg-[#fdecec] text-[var(--c-danger)]'
                   }`}
                 >
                   {message.text}
@@ -1167,7 +1167,7 @@ export default function CheckoutPage() {
         }`}
       >
         <div className="flex items-center gap-2 rounded-full bg-[var(--c-button)] px-5 py-3 text-sm font-semibold text-[var(--c-button-text)] shadow-lg">
-          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#1f7a44] text-white"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7" /></svg></span>
+          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[var(--c-success)] text-white"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7" /></svg></span>
           {toast}
         </div>
       </div>
